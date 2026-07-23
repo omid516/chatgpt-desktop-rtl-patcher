@@ -30,7 +30,11 @@ ChatGPT Desktop. پچر فونت Vazirmatn را داخل `app.asar` قرار م�
 
 ## نصب
 
+برای جلوگیری از اجرای ZIP یا پوشه قدیمی، پروژه را مستقیماً با Git دریافت کنید:
+
 ```bash
+cd ~/Downloads
+git clone https://github.com/omid516/chatgpt-desktop-rtl-patcher.git
 cd chatgpt-desktop-rtl-patcher
 npm install
 npm run check
@@ -38,6 +42,36 @@ npm run check
 
 فونت از پکیج npm `@fontsource/vazirmatn` در زمان نصب پروژه دریافت می‌شود. عملیات
 patch هیچ فایل یا کدی از اینترنت دریافت نمی‌کند.
+
+### به‌روزرسانی نسخه‌ای که قبلاً clone شده است
+
+اگر پوشه را با `git clone` ساخته‌اید:
+
+```bash
+cd ~/Downloads/chatgpt-desktop-rtl-patcher
+git pull --ff-only
+npm install
+npm run check
+```
+
+فرمان زیر باید نسخه فعلی و script مربوط به `patch` را نشان دهد:
+
+```bash
+npm pkg get version scripts.patch
+```
+
+اگر `git pull` پیام `not a git repository` یا `npm run patch` پیام
+`Missing script: "patch"` می‌دهد، پوشه شما یک ZIP قدیمی است و قابل update با Git
+نیست. نام آن را تغییر دهید و clone تازه بگیرید:
+
+```bash
+cd ~/Downloads
+mv chatgpt-desktop-rtl-patcher chatgpt-desktop-rtl-patcher-old
+git clone https://github.com/omid516/chatgpt-desktop-rtl-patcher.git
+cd chatgpt-desktop-rtl-patcher
+npm install
+npm run check
+```
 
 ## بررسی و dry-run
 
@@ -134,6 +168,19 @@ attributes نیست.
 Updater می‌تواند `app.asar` و `Info.plist` را جایگزین کند و patch را از بین ببرد.
 پس از آپدیت، نسخه قدیمی را به نسخه جدید restore نکنید؛ ابتدا dry-run بگیرید و برای
 نسخه جدید یک backup تازه بسازید.
+
+Quit و اجرای دوباره ChatGPT به‌تنهایی patch را حذف نمی‌کند؛ تغییر داخل
+`/Applications/ChatGPT.app` ذخیره می‌شود. اگر پس از اجرای دوباره فونت برگشت، این
+فرمان را اجرا کنید:
+
+```bash
+npm run dry-run
+```
+
+- `Previous patch: yes` یعنی patch هنوز نصب است و باید selectorهای نسخه جدید برنامه
+  بررسی شوند.
+- `Previous patch: no` یعنی patch نصب نشده یا updater فایل `app.asar` را جایگزین
+  کرده است. ChatGPT را کاملاً Quit کنید و دوباره `npm run patch` را اجرا کنید.
 
 ## حذف کامل پروژه
 
