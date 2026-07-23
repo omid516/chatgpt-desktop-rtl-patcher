@@ -6,6 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const asar = require('../lib/asar');
 const { inject } = require('../lib/injector');
+const { createBackup, verifyBackup } = require('../lib/backup');
 const { MARKER } = require('../patches/rtl');
 const { WEIGHTS } = require('../patches/vazirmatn');
 const { sha256, removeIfExists } = require('../lib/utils');
@@ -45,7 +46,26 @@ async function main() {
     }
     fs.copyFileSync(archive, restored);
     assert.equal(sha256(restored), originalHash, 'sample restore must reproduce original ASAR');
-    console.log('Smoke test passed: extraction, CSS injection, idempotency, fonts, repack, marker, and restore.');
+
+    const fakeApp = path.join(root, 'FakeChatGPT.app');
+    const fakeResources = path.join(fakeApp, 'Contents', 'Resources');
+    const fakePlist = path.join(fakeApp, 'Contents', 'Info.plist');
+    const fakeAsar = path.join(fakeResources, 'app.asar');
+    const missingBackupRoot = path.join(root, 'new', 'nested', 'backups');
+    fs.mkdirSync(fakeResources, { recursive: true });
+    fs.copyFileSync(archive, fakeAsar);
+    fs.writeFileSync(fakePlist, '<?xml version="1.0"?><plist version="1.0"><dict/></plist>');
+    assert.equal(fs.existsSync(missingBackupRoot), false);
+    const backup = createBackup({
+      appPath: fakeApp,
+      asarPath: fakeAsar,
+      plistPath: fakePlist,
+      version: 'test'
+    }, { root: missingBackupRoot });
+    assert.ok(fs.existsSync(path.join(backup.directory, 'manifest.json')));
+    assert.equal(verifyBackup(backup.directory).original.appAsarSha256, sha256(fakeAsar));
+
+    console.log('Smoke test passed: extraction, CSS injection, idempotency, fonts, repack, marker, backup parent creation, and restore.');
   } finally {
     removeIfExists(root);
   }
