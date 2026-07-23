@@ -1,0 +1,25 @@
+{
+  "name": "chatgpt-desktop-rtl-patcher",
+  "version": "1.0.0",
+  "description": "Local, offline RTL and Vazirmatn patcher for ChatGPT Desktop on macOS",
+  "license": "MIT",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check lib/patcher.js && node --check lib/detector.js && node test/smoke-test.js",
+    "dry-run": "node index.js --dry-run",
+    "patch": "node index.js --patch",
+    "restore": "node index.js --restore",
+    "test": "node test/smoke-test.js"
+  },
+  "dependencies": {
+    "@electron/asar": "^3.4.1",
+    "@fontsource/vazirmatn": "^5.2.6",
+    "chalk": "^4.1.2",
+    "ora": "^5.4.1",
+    "plist": "^3.1.0"
+  }
+}
