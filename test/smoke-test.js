@@ -41,8 +41,11 @@ async function main() {
     const css = fs.readFileSync(path.join(verify, 'renderer', 'assets', 'main.css'), 'utf8');
     assert.ok(css.includes(MARKER));
     assert.ok(css.includes('--font-sans: "Vazirmatn RTL Patch"'));
+    assert.ok(css.includes('data:font/woff2;base64,'));
     assert.ok(css.includes('sans-serif !important;'));
     assert.ok(css.includes('ui-monospace') && css.includes('monospace !important;'));
+    assert.ok(css.includes(':where(ul, ol)'));
+    assert.ok(css.includes('direction: rtl;'));
     for (const weight of WEIGHTS) {
       assert.ok(fs.existsSync(path.join(verify, 'rtl-patch-assets', 'vazirmatn',
         `vazirmatn-arabic-${weight}-normal.woff2`)));

@@ -25,15 +25,18 @@ function installFont(extractedRoot, overrideSource) {
   return { installed, destinationRelative };
 }
 
-function fontCss(urlBase) {
+function fontCss(urlBase, installedDirectory) {
   return WEIGHTS.map(weight => {
     const filename = `vazirmatn-arabic-${weight}-normal.woff2`;
+    const source = installedDirectory
+      ? `url("data:font/woff2;base64,${fs.readFileSync(path.join(installedDirectory, filename)).toString('base64')}") format("woff2")`
+      : `url("${urlBase}/${filename}") format("woff2")`;
     return `@font-face {
   font-family: "Vazirmatn RTL Patch";
   font-style: normal;
   font-display: swap;
   font-weight: ${weight};
-  src: url("${urlBase}/${filename}") format("woff2");
+  src: ${source};
 }`;
   }).join('\n');
 }

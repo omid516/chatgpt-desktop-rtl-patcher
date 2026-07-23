@@ -1,6 +1,6 @@
 {
   "name": "chatgpt-desktop-rtl-patcher",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Local, offline RTL and Vazirmatn patcher for ChatGPT Desktop on macOS",
   "license": "MIT",
   "private": true,
