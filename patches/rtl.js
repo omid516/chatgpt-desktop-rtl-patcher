@@ -12,7 +12,11 @@ function css(fontCss) {
 :where(.markdown, .prose, [data-message-author-role], [role="article"],
   [contenteditable="true"], textarea:not([data-code-editor]), input[type="text"],
   article, main p, h1, h2, h3, h4, h5, h6) {
-  font-family: "Vazirmatn RTL Patch", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Vazirmatn RTL Patch", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-openai-sans: "Vazirmatn RTL Patch", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --default-font-family: "Vazirmatn RTL Patch", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --oai-wb-font-sans: "Vazirmatn RTL Patch", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Vazirmatn RTL Patch", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
 :where(pre, code, kbd, samp, [data-code-editor], .monaco-editor, .cm-editor,
   .CodeMirror, .xterm, .terminal, .diff-editor, [data-language],
